@@ -16,6 +16,7 @@
     type Props = {
         products: {
             data: Product[];
+            from: number | null;
             links: Array<{ url: string | null; label: string; active: boolean }>;
         };
     };
@@ -43,6 +44,7 @@
         <table class="w-full min-w-[820px] text-sm">
             <thead class="border-b bg-muted/50">
                 <tr>
+                    <th class="w-16 px-4 py-4 text-center font-medium">No.</th>
                     <th class="px-6 py-4 text-left font-medium">Produk</th>
                     <th class="px-5 py-4 text-left font-medium">Kategori</th>
                     <th class="px-5 py-4 text-right font-medium">Harga</th>
@@ -52,8 +54,11 @@
                 </tr>
             </thead>
             <tbody>
-                {#each products.data as product}
+                {#each products.data as product, index}
                     <tr class="border-b transition-colors last:border-0 hover:bg-muted/30">
+                        <td class="px-4 py-4 text-center text-muted-foreground">
+                            {(products.from ?? 1) + index}
+                        </td>
                         <td class="px-6 py-4">
                             <div class="font-medium">{product.name}</div>
                             <div class="text-xs text-muted-foreground">{product.sku}</div>
@@ -102,7 +107,7 @@
                     </tr>
                 {:else}
                     <tr>
-                        <td colspan="6" class="px-4 py-10 text-center text-muted-foreground">
+                        <td colspan="7" class="px-4 py-10 text-center text-muted-foreground">
                             Belum ada produk.
                         </td>
                     </tr>
