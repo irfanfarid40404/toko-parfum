@@ -74,6 +74,9 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex justify-end gap-2">
+                                <Link href={`/products/${product.id}`}>
+                                    <Button variant="secondary" size="sm">Detail</Button>
+                                </Link>
                                 <Link href={`/products/${product.id}/edit`}>
                                     <Button variant="outline" size="sm">Edit</Button>
                                 </Link>

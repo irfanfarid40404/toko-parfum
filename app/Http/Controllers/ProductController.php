@@ -62,9 +62,28 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Product $product): RedirectResponse
+    public function show(Product $product): Response
     {
-        return to_route('products.edit', $product);
+        $product->load('category');
+
+        return Inertia::render('products/Show', [
+            'product' => [
+                'id' => $product->id,
+                'name' => $product->name,
+                'sku' => $product->sku,
+                'description' => $product->description,
+                'price' => $product->price,
+                'stock' => $product->stock,
+                'is_active' => $product->is_active,
+                'category' => [
+                    'id' => $product->category?->id,
+                    'name' => $product->category?->name,
+                    'slug' => $product->category?->slug,
+                ],
+                'created_at' => $product->created_at?->toISOString(),
+                'updated_at' => $product->updated_at?->toISOString(),
+            ],
+        ]);
     }
 
     /**
